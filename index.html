@@ -3,69 +3,106 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Ocaña Conecta — Incidencias Urbanas</title>
+  <title>Ocaña Conecta — Participación Ciudadana</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
-  <header>
-    <h1>Ocaña Conecta</h1>
-    <p>Plataforma colaborativa para comunicar incidencias y mejorar nuestro municipio</p>
-    <span class="badge">v1.0 — Despliegue Automático con Docker</span>
+  <header class="hero">
+    <div class="container hero-content">
+      <div class="hero-badge">Ayuntamiento de Ocaña · Servicio Ciudadano</div>
+      <h1>Ocaña Conecta</h1>
+      <p>Reporta incidencias urbanas con fotografía y realiza el seguimiento en tiempo real para mejorar nuestro municipio.</p>
+    </div>
   </header>
 
-  <main>
-    <section class="card">
-      <h2>Comunicar nueva incidencia</h2>
-      <form id="form-incidencia">
-        <label for="titulo">Título de la incidencia</label>
-        <input type="text" id="titulo" placeholder="Ej. Farola fundida en Plaza Mayor" required />
+  <main class="container layout-grid">
+    <!-- Columna Izquierda: Formulario -->
+    <aside class="form-column">
+      <section class="card form-card">
+        <h2>Nuevo reporte ciudadano</h2>
+        <p class="subtitle">Completa los datos y adjunta una foto si es posible.</p>
 
-        <label for="categoria">Categoría</label>
-        <select id="categoria">
-          <option value="Alumbrado">Alumbrado público</option>
-          <option value="Limpieza">Limpieza y residuos</option>
-          <option value="Mobiliario">Mobiliario urbano / Aceras</option>
-          <option value="Parques">Parques y jardines</option>
-          <option value="Trafico">Tráfico y señalización</option>
-        </select>
+        <form id="form-incidencia">
+          <div class="form-group">
+            <label for="titulo">Título breve</label>
+            <input type="text" id="titulo" placeholder="Ej. Farola apagada en Plaza Mayor" required />
+          </div>
 
-        <label for="ubicacion">Ubicación / Calle</label>
-        <input type="text" id="ubicacion" placeholder="Ej. Calle Mayor, 14, Ocaña" required />
+          <div class="form-group">
+            <label for="categoria">Categoría</label>
+            <select id="categoria">
+              <option value="Alumbrado público">💡 Alumbrado público</option>
+              <option value="Limpieza y residuos">♻️ Limpieza y residuos</option>
+              <option value="Mobiliario urbano / Aceras">🧱 Mobiliario urbano / Aceras</option>
+              <option value="Parques y jardines">🌳 Parques y jardines</option>
+              <option value="Tráfico y señalización">🚦 Tráfico y señalización</option>
+            </select>
+          </div>
 
-        <button type="submit">Enviar reporte</button>
-      </form>
-    </section>
+          <div class="form-group">
+            <label for="ubicacion">Ubicación exacta</label>
+            <input type="text" id="ubicacion" placeholder="Ej. Calle Mayor, 14" required />
+          </div>
 
-    <section class="card">
-      <h2>Incidencias recientes en Ocaña</h2>
-      <ul id="lista-incidencias">
-        <li>
-          <strong>Bache en calzada</strong> — Calle Toledo, 8
-          <span class="estado abierta">Abierta</span>
-        </li>
-        <li>
-          <strong>Contenedor desbordado</strong> — Avenida del Parque
-          <span class="estado proceso">En revisión</span>
-        </li>
-      </ul>
+          <div class="form-group">
+            <label for="descripcion">Descripción</label>
+            <textarea id="descripcion" rows="3" placeholder="Explica brevemente qué ocurre..."></textarea>
+          </div>
+
+          <div class="form-group">
+            <label for="foto" class="file-dropzone" id="dropzone">
+              <span class="file-icon">📷</span>
+              <span id="file-label">Haz clic para adjuntar una fotografía (JPG, PNG)</span>
+              <input type="file" id="foto" accept="image/jpeg, image/png, image/webp" hidden />
+            </label>
+            <div id="preview-container" class="preview-container hidden">
+              <img id="preview-img" src="" alt="Vista previa" />
+              <button type="button" id="remove-foto" class="btn-remove">✕ Quitar foto</button>
+            </div>
+          </div>
+
+          <button type="submit" id="btn-submit" class="btn-primary">Publicar incidencia</button>
+        </form>
+      </section>
+    </aside>
+
+    <!-- Columna Derecha: Listado Visual -->
+    <section class="feed-column">
+      <div class="feed-header">
+        <div class="filtros-bar">
+         <div class="filtro-item">
+           <label for="filtro-categoria">Categoría</label>
+          <select id="filtro-categoria">
+            <option value="Todas">Todas</option>
+            <option value="Alumbrado público">Alumbrado público</option>
+            <option value="Limpieza y residuos">Limpieza y residuos</option>
+            <option value="Mobiliario urbano / Aceras">Mobiliario urbano / Aceras</option>
+            <option value="Parques y jardines">Parques y jardines</option>
+            <option value="Tráfico y señalización">Tráfico y señalización</option>
+          </select>
+        </div>
+
+  <div class="filtro-item">
+    <label for="filtro-estado">Estado</label>
+    <select id="filtro-estado">
+      <option value="Todos">Todos</option>
+      <option value="Pendiente">Pendiente</option>
+      <option value="En proceso">En proceso</option>
+      <option value="Resuelta">Resuelta</option>
+    </select>
+  </div>
+</div>
+        <h2>Incidencias reportadas</h2>
+        <span id="contador-incidencias" class="counter-pill">0 reportes</span>
+      </div>
+      <div id="listado-incidencias" class="cards-grid">
+        <p class="loading-text">Cargando incidencias desde WordPress...</p>
+      </div>
     </section>
   </main>
 
-  <script>
-    const form = document.getElementById('form-incidencia');
-    const lista = document.getElementById('lista-incidencias');
-
-    form.addEventListener('submit', (e) => {
-      e.preventDefault();
-      const titulo = document.getElementById('titulo').value;
-      const categoria = document.getElementById('categoria').value;
-      const ubicacion = document.getElementById('ubicacion').value;
-
-      const li = document.createElement('li');
-      li.innerHTML = `<strong>[${categoria}] ${titulo}</strong> — ${ubicacion} <span class="estado abierta">Nueva</span>`;
-      lista.prepend(li);
-      form.reset();
-    });
-  </script>
+  <script type="module" src="script.js"></script>
 </body>
 </html>
