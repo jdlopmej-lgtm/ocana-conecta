@@ -1,20 +1,24 @@
-export function filtrarIncidencias(incidencias, filtros = {}) {
-  const categoriaSeleccionada = filtros.categoria || 'Todas';
-  const estadoSeleccionado = filtros.estado || 'Todos';
+function coincideConFiltro(incidencia, categoriaSeleccionada, estadoSeleccionado) {
+  const categoria = (incidencia?.meta?.categoria || 'General').trim();
+  const estado = (incidencia?.meta?.estado || 'Pendiente').trim();
 
+  const coincideCategoria =
+    categoriaSeleccionada === 'Todas' || categoria === categoriaSeleccionada;
+  const coincideEstado =
+    estadoSeleccionado === 'Todos' || estado === estadoSeleccionado;
+
+  return coincideCategoria && coincideEstado;
+}
+
+export function filtrarIncidencias(incidencias, filtros = {}) {
   if (!Array.isArray(incidencias)) {
     return [];
   }
 
-  return incidencias.filter((incidencia) => {
-    const categoria = incidencia?.meta?.categoria || 'General';
-    const estado = incidencia?.meta?.estado || 'Pendiente';
+  const categoriaSeleccionada = (filtros.categoria || 'Todas').trim();
+  const estadoSeleccionado = (filtros.estado || 'Todos').trim();
 
-    const coincideCategoria =
-      categoriaSeleccionada === 'Todas' || categoria === categoriaSeleccionada;
-    const coincideEstado =
-      estadoSeleccionado === 'Todos' || estado === estadoSeleccionado;
-
-    return coincideCategoria && coincideEstado;
-  });
+  return incidencias.filter((incidencia) =>
+    coincideConFiltro(incidencia, categoriaSeleccionada, estadoSeleccionado)
+  );
 }
