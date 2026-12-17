@@ -1,0 +1,56 @@
+services:
+  db:
+    image: mysql:8.0
+    container_name: ocana_db
+    restart: always
+    environment:
+      MYSQL_DATABASE: ocana_conecta_db
+      MYSQL_USER: ocana_user
+      MYSQL_PASSWORD: ocana_password
+      MYSQL_ROOT_PASSWORD: root_password
+    volumes:
+      - db_data:/var/lib/mysql
+    networks:
+      - ocana-net
+
+  wordpress:
+    image: wordpress:latest
+    container_name: ocana_wp
+    restart: always
+    ports:
+      - "8000:80"
+    environment:
+      WORDPRESS_DB_HOST: db:3306
+      WORDPRESS_DB_NAME: ocana_conecta_db
+      WORDPRESS_DB_USER: ocana_user
+      WORDPRESS_DB_PASSWORD: ocana_password
+    volumes:
+      - wp_data:/var/www/html
+      - ./wp-content/plugins/ocana-incidencias:/var/www/html/wp-content/plugins/ocana-incidencias
+    depends_on:
+      - db
+    networks:
+      - ocana-net
+
+  frontend:
+    build: .
+    container_name: ocana_frontend
+    restart: always
+    ports:
+      - "8080:80"
+    volumes:
+      - ./index.html:/usr/share/nginx/html/index.html
+      - ./styles.css:/usr/share/nginx/html/styles.css
+      - ./script.js:/usr/share/nginx/html/script.js
+      - ./filtro.js:/usr/share/nginx/html/filtro.js
+      - ./fondo-ocana.jpg:/usr/share/nginx/html/fondo-ocana.jpg
+    networks:
+      - ocana-net
+
+volumes:
+  db_data:
+  wp_data:
+
+networks:
+  ocana-net:
+    driver: bridge
