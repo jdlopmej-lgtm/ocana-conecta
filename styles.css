@@ -80,7 +80,7 @@ body {
 }
 
 /* En pantallas móviles o tablets estrechas se apilan en vertical automáticamente */
-@media (max-width: 920px) {
+@media (max-width: 768px) {
   .layout-grid {
     grid-template-columns: 1fr;
   }
