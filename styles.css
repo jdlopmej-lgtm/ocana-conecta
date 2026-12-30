@@ -250,7 +250,7 @@ textarea:focus {
 .incidencia-card {
   background: var(--bg-card);
   border-radius: var(--radius);
-  overflow: hidden;
+  overflow-x: clip;
   box-shadow: var(--shadow);
   border: 1px solid var(--border);
   display: flex;
